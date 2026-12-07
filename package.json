@@ -1,0 +1,9 @@
+{
+  "name": "madrasa-student-id",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Madrasa Student & Teacher ID Card Maker with online QR profiles",
+  "dependencies": {
+    "@netlify/blobs": "^8.1.0"
+  }
+}

@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#0f2744">
+<title>ছাত্র/শিক্ষক পরিচয়পত্র</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Serif+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #0f2744;
+  --teal: #075e63;
+  --gold: #c79b32;
+  --ink: #14243d;
+  --muted: #64748b;
+  --bg: #eef2f7;
+  --card: #ffffff;
+  --radius: 18px;
+  --shadow: 0 10px 32px rgba(15, 39, 68, .12);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: linear-gradient(165deg, #e8eef5 0%, #f4f7fb 45%, #eef6f4 100%);
+  font-family: "Noto Serif Bengali", "Nirmala UI", system-ui, sans-serif;
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+.wrap {
+  max-width: 440px;
+  margin: 0 auto;
+  padding: 18px 14px 32px;
+}
+.header {
+  text-align: center;
+  margin-bottom: 16px;
+}
+.header h1 {
+  margin: 0 0 4px;
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--navy);
+  letter-spacing: -.2px;
+}
+.header p {
+  margin: 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+.state-box {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 28px 18px;
+  text-align: center;
+  box-shadow: var(--shadow);
+  border: 1px solid #e2e8f0;
+}
+.state-box .icon {
+  font-size: 36px;
+  margin-bottom: 10px;
+}
+.state-box h2 {
+  margin: 0 0 8px;
+  font-size: 16px;
+  color: var(--navy);
+}
+.state-box p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.55;
+}
+.spinner {
+  width: 34px;
+  height: 34px;
+  border: 3px solid #dbe4ef;
+  border-top-color: var(--teal);
+  border-radius: 50%;
+  margin: 0 auto 12px;
+  animation: spin .8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Card */
+.card {
+  background: var(--card);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  border: 1.5px solid #0b5960;
+  position: relative;
+}
+.card.teacher {
+  border-color: #98701f;
+}
+.card-top {
+  background: linear-gradient(120deg, #123653 0%, #075e63 58%, #08766b 100%);
+  color: #fff;
+  padding: 18px 16px 48px;
+  text-align: center;
+  position: relative;
+}
+.card.teacher .card-top {
+  background: linear-gradient(120deg, #050607 0%, #202018 55%, #050607 100%);
+}
+.card-top::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: -1px;
+  height: 10px;
+  background: var(--gold);
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+}
+.card.teacher .card-top::after {
+  background: #bd9134;
+}
+.school-name {
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.35;
+  margin: 0 0 4px;
+}
+.card-label {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .4px;
+  opacity: .95;
+  margin-top: 2px;
+  padding: 2px 10px;
+  border: 1px solid rgba(255,255,255,.35);
+  border-radius: 999px;
+}
+.card.teacher .card-label {
+  color: #f3d58a;
+  border-color: rgba(243,213,138,.5);
+}
+.photo-wrap {
+  width: 112px;
+  height: 112px;
+  margin: -42px auto 0;
+  border-radius: 50%;
+  padding: 5px;
+  background: conic-gradient(#c79b32 0 28%, #08766b 28% 75%, #c79b32 75%);
+  box-shadow: 0 4px 14px rgba(0,0,0,.18);
+  position: relative;
+  z-index: 2;
+}
+.card.teacher .photo-wrap {
+  background: conic-gradient(#bd9134 0 28%, #29251a 28% 75%, #bd9134 75%);
+}
+.photo-wrap img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #fff;
+  background: #e8eef5;
+  display: block;
+}
+.body {
+  padding: 14px 18px 20px;
+  text-align: center;
+}
+.person-name {
+  margin: 6px 0 12px;
+  font-size: 20px;
+  font-weight: 800;
+  color: #102d49;
+  line-height: 1.3;
+}
+.card.teacher .person-name { color: #111; }
+.rows {
+  text-align: left;
+  display: grid;
+  gap: 8px;
+  margin: 0 auto;
+  max-width: 320px;
+}
+.row {
+  display: grid;
+  grid-template-columns: 78px 12px 1fr;
+  align-items: baseline;
+  font-size: 14px;
+  gap: 2px;
+  padding: 7px 10px;
+  background: #f7fafc;
+  border-radius: 10px;
+  border: 1px solid #e8eef5;
+}
+.row .label { color: #475569; font-weight: 700; font-size: 12.5px; }
+.row .colon { color: #94a3b8; text-align: center; }
+.row .value { color: #0f172a; font-weight: 650; word-break: break-word; }
+.footer {
+  margin-top: 18px;
+  padding: 12px 14px;
+  background: linear-gradient(145deg, #123653 0%, #075e63 100%);
+  color: #fff;
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.45;
+}
+.card.teacher .footer {
+  background: linear-gradient(145deg, #08090b 0%, #29251a 100%);
+}
+.footer strong { display: block; margin-bottom: 2px; font-size: 13px; }
+.badge {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 4px 12px;
+  background: #d4a84b;
+  color: #102b3f;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+}
+.card.teacher .badge {
+  background: #bd9134;
+  color: #fffdf7;
+}
+.note {
+  margin-top: 14px;
+  text-align: center;
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+@media (max-width: 380px) {
+  .person-name { font-size: 18px; }
+  .row { grid-template-columns: 70px 10px 1fr; font-size: 13px; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="header">
+    <h1>পরিচয়পত্র যাচাই</h1>
+    <p>মাদ্রাসা স্টুডেন্ট আইডি সিস্টেম</p>
+  </div>
+
+  <div id="app">
+    <div class="state-box" id="loading">
+      <div class="spinner"></div>
+      <h2>তথ্য লোড হচ্ছে…</h2>
+      <p>অনুগ্রহ করে অপেক্ষা করুন</p>
+    </div>
+  </div>
+
+  <p class="note">এই পেজটি শুধুমাত্র বৈধ QR কোড স্ক্যান করে দেখা যায়। ব্যক্তিগত তথ্য সুরক্ষিত রাখা হয়।</p>
+</div>
+
+<script>
+(function () {
+  const app = document.getElementById("app");
+  const params = new URLSearchParams(location.search);
+  const id = (params.get("id") || "").trim();
+
+  function showError(title, message) {
+    app.innerHTML =
+      '<div class="state-box">' +
+      '<div class="icon">⚠️</div>' +
+      "<h2>" + escapeHtml(title) + "</h2>" +
+      "<p>" + escapeHtml(message) + "</p>" +
+      "</div>";
+  }
+
+  function escapeHtml(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  if (!id || !/^[a-zA-Z0-9_-]{12,100}$/.test(id)) {
+    showError("অবৈধ লিংক", "QR কোড সঠিক নয় বা লিংক অসম্পূর্ণ। অনুগ্রহ করে কার্ডের QR আবার স্ক্যান করুন।");
+    return;
+  }
+
+  const apiUrl = "/.netlify/functions/student?id=" + encodeURIComponent(id);
+
+  fetch(apiUrl, { method: "GET", cache: "no-store" })
+    .then(function (res) {
+      if (res.status === 404) throw { kind: "notfound" };
+      if (!res.ok) throw { kind: "http", status: res.status };
+      return res.json();
+    })
+    .then(function (data) {
+      if (!data || !data.name) throw { kind: "notfound" };
+      renderProfile(data);
+    })
+    .catch(function (err) {
+      if (err && err.kind === "notfound") {
+        showError(
+          "তথ্য পাওয়া যায়নি",
+          "এই আইডির কোনো রেকর্ড সার্ভারে নেই। হয়তো এখনো অনলাইনে পাঠানো হয়নি, অথবা মুছে ফেলা হয়েছে।"
+        );
+      } else {
+        showError(
+          "সংযোগ সমস্যা",
+          "সার্ভার থেকে তথ্য আনা যায়নি। ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।"
+        );
+      }
+    });
+
+  function renderProfile(p) {
+    const isTeacher = p.personType === "teacher";
+    const school = p.schoolName || "মাদ্রাসা";
+    const roleLabel = isTeacher ? "TEACHER CARD" : "STUDENT CARD";
+    const dept = isTeacher
+      ? (p.department || p.teacherRole || "শিক্ষক")
+      : (p.department || "—");
+    const yearLabel = isTeacher ? "যোগদান" : "শিক্ষাবর্ষ";
+    const yearValue = isTeacher
+      ? (p.teacherJoin || p.year || "—")
+      : (p.year || "—");
+    const photo = p.photo && /^data:image\//i.test(p.photo)
+      ? p.photo
+      : "data:image/svg+xml," + encodeURIComponent(
+          '<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200"><rect fill="#e2e8f0" width="200" height="200"/><circle cx="100" cy="78" r="36" fill="#94a3b8"/><ellipse cx="100" cy="170" rx="58" ry="42" fill="#94a3b8"/></svg>'
+        );
+
+    const rows = [];
+    rows.push(row("পিতা", p.father || "—"));
+    rows.push(row(isTeacher ? "পদবি" : "বিভাগ", dept));
+    if (!isTeacher && p.roll) rows.push(row("রোল", p.roll));
+    rows.push(row(yearLabel, yearValue));
+    if (p.phone) rows.push(row("মোবাইল", p.phone));
+    if (p.idNumber) rows.push(row("আইডি", p.idNumber));
+
+    app.innerHTML =
+      '<div class="card' + (isTeacher ? " teacher" : "") + '">' +
+      '<div class="card-top">' +
+      '<div class="school-name">' + escapeHtml(school) + "</div>" +
+      '<div class="card-label">' + escapeHtml(roleLabel) + "</div>" +
+      "</div>" +
+      '<div class="photo-wrap"><img src="' + photo + '" alt="ছবি"></div>' +
+      '<div class="body">' +
+      '<div class="person-name">' + escapeHtml(p.name) + "</div>" +
+      '<div class="rows">' + rows.join("") + "</div>" +
+      '<div class="badge">' + (isTeacher ? "শিক্ষক" : "ছাত্র") + "</div>" +
+      "</div>" +
+      '<div class="footer">' +
+      "<strong>" + escapeHtml(school) + "</strong>" +
+      "অফিসিয়াল পরিচয়পত্র যাচাইকৃত" +
+      "</div>" +
+      "</div>";
+  }
+
+  function row(label, value) {
+    return (
+      '<div class="row">' +
+      '<span class="label">' + escapeHtml(label) + "</span>" +
+      '<span class="colon">:</span>' +
+      '<span class="value">' + escapeHtml(value) + "</span>" +
+      "</div>"
+    );
+  }
+})();
+</script>
+</body>
+</html>

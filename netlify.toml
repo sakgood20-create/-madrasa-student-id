@@ -1,0 +1,24 @@
+[build]
+  publish = "."
+  functions = "netlify/functions"
+
+[functions]
+  node_bundler = "esbuild"
+  directory = "netlify/functions"
+
+# SPA-style fallback not needed; keep explicit routes clear
+[[redirects]]
+  from = "/api/student"
+  to = "/.netlify/functions/student"
+  status = 200
+  force = true
+
+[[headers]]
+  for = "/student.html"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+[[headers]]
+  for = "/.netlify/functions/*"
+  [headers.values]
+    Cache-Control = "no-store"
